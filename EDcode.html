@@ -1,0 +1,27 @@
+<div id="button-group">
+  <button data-color="red">Red</button>
+  <button data-color="green">Green</button>
+  <button data-color="blue">Blue</button>
+</div>
+
+<button id="add">Add Black Button</button>
+
+<script>
+  const group = document.getElementById("button-group");
+
+  // Event delegation: one listener for the whole group
+  group.addEventListener("click", (event) => {
+    if (event.target.tagName === "BUTTON") {
+      const color = event.target.getAttribute("data-color");
+      document.body.style.backgroundColor = color;
+    }
+  });
+
+  // Add new button later
+  document.getElementById("add").addEventListener("click", () => {
+    const newButton = document.createElement("button");
+    newButton.textContent = "Black";
+    newButton.setAttribute("data-color", "black");
+    group.appendChild(newButton);
+  });
+</script>
