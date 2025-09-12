@@ -1,28 +1,72 @@
-<div id="button-group">
-  <button data-color="red">Red</button>
-  <button data-color="green">Green</button>
-  <button data-color="blue">Blue</button>
-</div>
-
-<button id="add">Add Black Button</button>
-
-<script>
-  const group = document.getElementById("button-group");
-
-  // Event delegation: one listener for the whole group
-  group.addEventListener("click", (event) => {
-    if (event.target.tagName === "BUTTON") {
-      const color = event.target.getAttribute("data-color");
-      document.body.style.backgroundColor = color;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Color Buttons with Event Delegation</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
     }
-  });
 
-  // Add new button later
-  document.getElementById("add").addEventListener("click", () => {
-    const newButton = document.createElement("button");
-    newButton.textContent = "Black";
-    newButton.setAttribute("data-color", "black");
-    group.appendChild(newButton);
-  });
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      transition: background-color 0.3s ease;
+      background-color: white;
+    }
+    #button-group {
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 0 10px;
+      font-size: 16px;
+      cursor: pointer;
+      border: 1.5px solid #333;
+      border-radius: 5px;
+      background-color: #f0f0f0;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #ddd;
+    }
+  </style>
+</head>
+<body>
 
-</script>
+  <div id="button-group">
+    <button data-color="red">Red</button>
+    <button data-color="green">Green</button>
+    <button data-color="blue">Blue</button>
+  </div>
+
+  <button id="add">Add Black Button</button>
+
+  <script>
+    const group = document.getElementById("button-group");
+
+    // Event delegation: one listener for the whole group
+    group.addEventListener("click", (event) => {
+      if (event.target.tagName === "BUTTON") {
+        const color = event.target.getAttribute("data-color");
+        document.body.style.backgroundColor = color;
+      }
+    });
+
+    // Add new button later
+    document.getElementById("add").addEventListener("click", () => {
+      const newButton = document.createElement("button");
+      newButton.textContent = "Black";
+      newButton.setAttribute("data-color", "black");
+      group.appendChild(newButton);
+    });
+  </script>
+
+</body>
+</html>
